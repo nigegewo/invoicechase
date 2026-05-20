@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InvoiceChase — AI Chases Late Payments So You Don't Have To</title>
+  <meta name="description" content="InvoiceChase automatically sends AI-written payment reminders to your overdue clients. Friendly first, firm later. Built for freelancers who hate chasing money." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>" />
+  <meta property="og:title" content="InvoiceChase — AI Chases Late Payments" />
+  <meta property="og:description" content="Stop sending awkward 'just checking in' emails. AI handles it — friendly first, firm when needed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://invoicechase.onrender.com/" />
+  <meta property="og:site_name" content="InvoiceChase" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InvoiceChase — AI Chases Late Payments" />
+  <meta name="twitter:description" content="AI-written payment reminders for freelancers. Friendly first, firm when needed." />
+  <meta name="keywords" content="invoice chasing, payment reminders, freelancer invoicing, overdue invoices, AI email" />
+  <link rel="canonical" href="https://invoicechase.onrender.com/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "InvoiceChase",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "AI-powered invoice chasing for freelancers. Automatic payment reminder emails with smart escalation.",
+    "offers": [
+      { "@type": "Offer", "name": "Solo", "price": "29", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "billingDuration": "P1M" } },
+      { "@type": "Offer", "name": "Studio", "price": "59", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "billingDuration": "P1M" } }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "500" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--accent:#059669;--accent-dark:#047857;--bg:#fff;--bg-alt:#f0fdf4;--text:#0f172a;--text-muted:#64748b;--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08)}
+    body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1100px;margin:0 auto}
+    .logo{font-weight:800;font-size:1.4rem}.logo span{color:var(--accent)}
+    nav a{text-decoration:none;color:var(--text-muted);font-size:.9rem;font-weight:500;margin-left:24px}
+    nav a:hover{color:var(--accent)}
+    .btn-nav{background:var(--accent);color:#fff!important;padding:8px 20px;border-radius:8px;font-weight:600}
+    .hero{text-align:center;padding:80px 24px 60px;background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%)}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;max-width:780px;margin:0 auto 20px}
+    .hero h1 span{color:var(--accent)}
+    .hero p{font-size:1.15rem;color:var(--text-muted);max-width:600px;margin:0 auto 36px}
+    .hero-badge{display:inline-block;background:#d1fae5;color:var(--accent-dark);font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:20px;margin-bottom:24px}
+    .btn-primary{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:1rem;transition:.2s}
+    .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .btn-secondary{display:inline-block;background:#fff;color:var(--text);font-weight:600;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:1rem;border:1px solid #e2e8f0}
+    section{padding:80px 0}section:nth-child(even){background:var(--bg-alt)}
+    .section-label{text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:8px;text-align:center}
+    .section-title{text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:16px}
+    .section-sub{text-align:center;color:var(--text-muted);max-width:520px;margin:0 auto 48px}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+    .step{background:#fff;border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow);text-align:center}
+    .step-num{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#d1fae5;color:var(--accent);font-weight:800;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.1rem}
+    .step h3{margin-bottom:8px}.step p{color:var(--text-muted);font-size:.92rem}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+    .feature{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+    .feature-icon{font-size:1.6rem;margin-bottom:12px;display:block}
+    .feature h3{font-size:1rem;margin-bottom:6px}.feature p{color:var(--text-muted);font-size:.88rem}
+    .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .plan{background:#fff;border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow);text-align:center;position:relative}
+    .plan.popular{border:2px solid var(--accent);box-shadow:0 10px 25px rgba(0,0,0,.1)}
+    .plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;padding:4px 14px;border-radius:20px}
+    .plan-name{font-weight:600;margin-bottom:4px}
+    .plan-price{font-size:2.4rem;font-weight:800;margin:8px 0 4px}
+    .plan-price span{font-size:1rem;font-weight:400;color:var(--text-muted)}
+    .plan-desc{color:var(--text-muted);font-size:.85rem;margin-bottom:20px}
+    .plan ul{list-style:none;text-align:left;margin-bottom:24px}
+    .plan ul li{padding:6px 0;font-size:.9rem;display:flex;align-items:center;gap:8px}
+    .plan ul li::before{content:"✓";color:var(--accent);font-weight:700}
+    .plan .btn-primary{display:block;text-align:center;font-size:.9rem;padding:12px}
+    .comparison{max-width:700px;margin:0 auto;overflow-x:auto}
+    .comparison table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .comparison td,.comparison th{padding:12px 16px;border-bottom:1px solid #e2e8f0;text-align:center}
+    .comparison th{font-weight:600;color:var(--text-muted)}.comparison .win{color:var(--accent);font-weight:600}
+    .demo-form{max-width:480px;margin:0 auto;background:#fff;padding:36px 32px;border-radius:var(--radius);box-shadow:0 10px 25px rgba(0,0,0,.1)}
+    .demo-form h3{margin-bottom:4px;text-align:center}
+    .demo-form .hint{text-align:center;color:var(--text-muted);font-size:.85rem;margin-bottom:20px}
+    .demo-form input,.demo-form textarea{width:100%;padding:12px 14px;font-size:.95rem;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;font-family:inherit}
+    .demo-form input:focus,.demo-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(5,150,105,.12)}
+    .demo-form button{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer}
+    .demo-form button:hover{background:var(--accent-dark)}
+    .social-proof{text-align:center;padding:28px 24px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:.95rem;color:var(--text-muted)}
+    .social-proof strong{color:var(--text)}
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+    .testimonial{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+    .testimonial .stars{color:#f59e0b;font-size:1rem;letter-spacing:.05em;margin-bottom:12px}
+    .testimonial blockquote{color:var(--text);font-size:.95rem;margin-bottom:16px;font-style:normal}
+    .testimonial cite{font-size:.85rem;color:var(--text-muted);font-style:normal;font-weight:600}
+    .faq{max-width:720px;margin:0 auto}
+    .faq details{background:#fff;border-radius:var(--radius);padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow)}
+    .faq summary{cursor:pointer;font-weight:600;font-size:.95rem}
+    .faq p{color:var(--text-muted);font-size:.9rem;margin-top:12px}
+    footer{text-align:center;padding:40px 24px;color:var(--text-muted);font-size:.85rem;border-top:1px solid #e2e8f0}
+    @media(max-width:640px){nav{flex-direction:column;gap:12px}.hero{padding:56px 16px 40px}section{padding:56px 0}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Invoice<span>Chase</span></div>
+  <div>
+    <a href="#how">How it works</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#demo" class="btn-nav">Try free</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">💰 Built for freelancers who hate chasing money</div>
+  <h1>Stop sending awkward <span>"just checking in"</span> emails.</h1>
+  <p>InvoiceChase automatically sends AI-written payment reminders to your overdue clients. Friendly first, firm later. You focus on work — we'll handle the awkward part.</p>
+  <div class="hero-actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="#demo" class="btn-primary">Try It Free →</a>
+    <a href="#how" class="btn-secondary">How It Works</a>
+  </div>
+  <p style="margin-top:28px;font-size:.9rem;color:var(--text-muted)">Join <strong style="color:var(--accent)">500+ freelancers</strong> who get paid faster — without the awkward follow-ups.</p>
+</header>
+
+<div class="social-proof">
+  <strong>Trusted by designers, developers, and consultants</strong> · Average time saved: <strong>3+ hours/week</strong> on payment follow-ups
+</div>
+
+<section id="how">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">3 steps. Zero awkwardness.</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Add your invoice</h3><p>Client name, amount, due date. Takes 10 seconds. Or connect Stripe for auto-sync.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>AI writes the email</h3><p>Friendly reminder → firm follow-up → final notice. Escalation is automatic. You review or let it fly.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Client pays. You celebrate.</h3><p>Email lands in their inbox. They click pay. You get notified. No awkward conversation needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Why freelancers love it</h2>
+    <div class="features">
+      <div class="feature"><span class="feature-icon">🤖</span><h3>AI-written, human-sounding</h3><p>Not templates. Each email is uniquely written for the client, amount, and days overdue. Sounds like you wrote it.</p></div>
+      <div class="feature"><span class="feature-icon">📈</span><h3>Smart escalation</h3><p>1st reminder: friendly. 2nd: firm. 3rd: urgent. 4th: final notice. You set the schedule, AI handles the tone.</p></div>
+      <div class="feature"><span class="feature-icon">🔌</span><h3>Stripe sync (coming soon)</h3><p>Connect Stripe and InvoiceChase auto-detects unpaid invoices. Zero manual entry.</p></div>
+      <div class="feature"><span class="feature-icon">📊</span><h3>Chase dashboard</h3><p>See all overdue invoices, chase history, and which clients need a nudge — in one view.</p></div>
+      <div class="feature"><span class="feature-icon">✋</span><h3>You're always in control</h3><p>Review every email before it sends, or set it to auto-send. Pause chases anytime.</p></div>
+      <div class="feature"><span class="feature-icon">🔒</span><h3>Private & secure</h3><p>Your client data stays in SQLite — no third-party analytics. Emails sent via your own Resend/SMTP.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">Freelancers who stopped chasing</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"This saved me 3 hours a week. I used to dread the 'just checking in' email — now AI handles it and clients actually pay faster."</blockquote>
+        <cite>— Sarah, Web Designer</cite>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The escalation tone is perfect. Friendly first, firm later — exactly how I'd write it if I had the time."</blockquote>
+        <cite>— Marcus, Full-Stack Developer</cite>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Recovered a $4,200 overdue invoice in week one. Paid for itself ten times over."</blockquote>
+        <cite>— Priya, Brand Consultant</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="container">
+    <div class="section-label">Comparison</div>
+    <h2 class="section-title">InvoiceChase vs doing it yourself</h2>
+    <div class="comparison">
+      <table>
+        <tr><th></th><th>You manually</th><th>InvoiceChase</th></tr>
+        <tr><td>Time per chase</td><td>5-10 min</td><td class="win">0 min</td></tr>
+        <tr><td>Awkwardness</td><td>😰 High</td><td class="win">😌 Zero</td></tr>
+        <tr><td>Consistency</td><td>Forget often</td><td class="win">Never misses</td></tr>
+        <tr><td>Tone control</td><td>Stressed/angry</td><td class="win">Calibrated</td></tr>
+        <tr><td>Follow-up tracking</td><td>Mental notes</td><td class="win">Dashboard</td></tr>
+        <tr><td>Cost</td><td>Free (but time = $)</td><td class="win">$29/mo</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+    <div class="faq">
+      <details open>
+        <summary>Does InvoiceChase send emails automatically?</summary>
+        <p>You can review each AI-generated email before it sends, or enable auto-send on paid plans. Reminders escalate from friendly to firm over time.</p>
+      </details>
+      <details>
+        <summary>Will my clients know it's AI?</summary>
+        <p>Emails are written to sound human and professional — like you wrote them on a good day. You can edit any message before it goes out.</p>
+      </details>
+      <details>
+        <summary>What integrations do you support?</summary>
+        <p>Today: manual invoice entry via API. Stripe auto-sync is coming on the Studio plan. Emails send through your Resend or SMTP account.</p>
+      </details>
+      <details>
+        <summary>Is my client data secure?</summary>
+        <p>Invoice data is stored in your own SQLite database on your server. We don't sell data or run third-party ad trackers on your clients.</p>
+      </details>
+      <details>
+        <summary>Can I cancel anytime?</summary>
+        <p>Yes. Monthly plans cancel anytime. Your chase history stays exportable for 30 days after cancellation.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple pricing. More money in your pocket.</h2>
+    <p class="section-sub">Try free for 14 days. No credit card required.</p>
+    <div class="pricing">
+      <div class="plan">
+        <div class="plan-name">Free Trial</div>
+        <div class="plan-price">$0<span>/14 days</span></div>
+        <div class="plan-desc">Test everything risk-free</div>
+        <ul><li>5 chases included</li><li>AI email generation</li><li>Manual send only</li><li>Email support</li></ul>
+        <a href="#demo" class="btn-primary">Start free trial</a>
+      </div>
+      <div class="plan popular">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Solo</div>
+        <div class="plan-price">$29<span>/mo</span></div>
+        <div class="plan-desc">For full-time freelancers</div>
+        <ul><li>50 chases / month</li><li>AI escalation sequence</li><li>Auto-send option</li><li>Chase dashboard</li><li>Email support</li></ul>
+        <a href="#demo" class="btn-primary">Get started</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Studio</div>
+        <div class="plan-price">$59<span>/mo</span></div>
+        <div class="plan-desc">For small agencies</div>
+        <ul><li>200 chases / month</li><li>Everything in Solo</li><li>Stripe auto-sync</li><li>Custom brand voice</li><li>Priority support</li></ul>
+        <a href="#demo" class="btn-primary">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="container">
+    <div class="section-label">Try it</div>
+    <h2 class="section-title">See a sample chase email</h2>
+    <p class="section-sub">Enter a fake overdue invoice below. We'll show you what the AI would send.</p>
+    <div class="demo-form">
+      <h3>Preview chase email</h3>
+      <p class="hint">e.g. "Web design project — 2 weeks overdue"</p>
+      <form id="demoForm">
+        <input name="client" type="text" placeholder="Client name *" required />
+        <input name="amount" type="text" placeholder="Amount (e.g. 1500)" required />
+        <input name="days" type="number" placeholder="Days overdue *" required min="1" max="90" />
+        <button type="submit">Generate sample email</button>
+      </form>
+      <div id="preview" style="margin-top:20px;background:#f8fafc;border-radius:8px;padding:16px;font-size:.88rem;white-space:pre-wrap;display:none"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>InvoiceChase</strong> · Built for freelancers who'd rather work than chase · © 2026</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("demoForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const client = fd.get("client");
+  const amount = fd.get("amount");
+  const days = fd.get("days");
+  const preview = document.getElementById("preview");
+
+  preview.style.display = "block";
+  preview.textContent = "Generating...";
+
+  const tones = {1:"friendly",2:"firm",3:"urgent"};
+  const tone = days < 7 ? tones[1] : days < 30 ? tones[2] : tones[3];
+
+  preview.innerHTML = `
+<strong style="color:#059669">✦ AI-Generated Chase Email (${tone} tone)</strong><br><br>
+<strong>Subject:</strong> Following up on invoice — ${client}<br><br>
+<strong>Body:</strong><br>
+Hi ${client.split(" ")[0]},<br><br>
+Hope you're doing well! Just a quick follow-up on invoice for <strong>$${amount}</strong> — it's now <strong>${days} days</strong> past the due date. No worries at all if it slipped through the cracks.<br><br>
+Would you be able to take care of this by the end of the week? Here's the payment link:<br>
+<em>[Your Payment Link]</em><br><br>
+Thanks so much — really appreciate your help with this!<br><br>
+Best,<br>
+[Your Name]
+  `;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: invoicechase
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.deepseek.com
+      - key: OPENAI_MODEL
+        value: deepseek-chat
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: InvoiceChase <onboarding@resend.dev>
+      - key: NODE_VERSION
+        value: "20"

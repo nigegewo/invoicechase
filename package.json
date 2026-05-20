@@ -1,0 +1,19 @@
+{
+  "name": "invoicechase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered invoice chasing for freelancers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.1"
+  }
+}
