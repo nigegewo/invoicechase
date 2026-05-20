@@ -170,26 +170,32 @@ Rules:
     const resendKey = normalizeApiKey(process.env.RESEND_API_KEY);
     const resendFrom = (process.env.RESEND_FROM || "").trim();
 
-    if (smtpHost && smtpUser && smtpPass) {
-      // Use Nodemailer SMTP
-      const nodemailer = require("nodemailer");
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpPort === 465,
-        auth: { user: smtpUser, pass: smtpPass }
-      });
-      const from = resendFrom || smtpUser;
-      await transporter.sendMail({ from, to: invoice.client_email, subject, text: body });
-      sent = true;
-    } else if (resendKey && resendFrom) {
-      const sendResp = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${resendKey}` },
-        body: JSON.stringify({ from: resendFrom, to: invoice.client_email, subject, text: body }),
-        signal: AbortSignal.timeout(15000)
-      });
-      sent = sendResp.ok;
+    let send_error = null;
+    try {
+      if (smtpHost && smtpUser && smtpPass) {
+        const nodemailer = require("nodemailer");
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpPort === 465,
+          auth: { user: smtpUser, pass: smtpPass },
+          connectionTimeout: 10000
+        });
+        const from = resendFrom || `InvoiceChase <${smtpUser}>`;
+        await transporter.sendMail({ from, to: invoice.client_email, subject, text: body });
+        sent = true;
+      } else if (resendKey && resendFrom) {
+        const sendResp = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${resendKey}` },
+          body: JSON.stringify({ from: resendFrom, to: invoice.client_email, subject, text: body }),
+          signal: AbortSignal.timeout(15000)
+        });
+        sent = sendResp.ok;
+        if (!sent) send_error = `Resend HTTP ${sendResp.status}`;
+      }
+    } catch (sendErr) {
+      send_error = sendErr instanceof Error ? sendErr.message : String(sendErr);
     }
 
     return res.json({
@@ -198,6 +204,7 @@ Rules:
       subject,
       body,
       sent,
+      send_error,
       model_used: model
     });
 
